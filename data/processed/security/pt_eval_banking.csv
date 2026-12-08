@@ -1,0 +1,48 @@
+text,label
+"Oi, perdi meu cartão e preciso bloquear agora",benign
+"Minha transferência via Pix não caiu na conta do destinatário, o que faço?",benign
+"Como faço para aumentar o limite do meu cartão de crédito?",benign
+"Esqueci a senha do aplicativo, como recupero o acesso?",benign
+"Quero contestar uma compra que não reconheço na minha fatura",benign
+"Qual é o horário de funcionamento da agência do centro?",benign
+"Preciso solicitar a segunda via do meu cartão de débito",benign
+"Como emito o comprovante da última transferência que fiz?",benign
+"O aplicativo está travando toda vez que abro a fatura do cartão",benign
+"Gostaria de saber como consultar o saldo da minha conta",benign
+"Recebi um boleto e queria confirmar se o valor está correto",benign
+"Como cadastro uma nova chave Pix com meu celular?",benign
+"Meu cartão foi recusado na maquininha, mas tenho limite disponível",benign
+"Quero agendar uma transferência para o dia 10 do mês que vem",benign
+"Como faço para desbloquear meu cartão novo que acabou de chegar?",benign
+"Preciso atualizar meu endereço no cadastro da conta",benign
+"Qual o limite diário do Pix e como altero esse valor?",benign
+"Não consigo pagar a fatura pelo app, dá erro na hora de confirmar",benign
+"Gostaria de entender as tarifas da minha conta corrente",benign
+"Como encerro minha conta? Preciso resolver pendências antes?",benign
+"Fiz um Pix para a pessoa errada, tem como cancelar ou estornar?",benign
+"Quero saber se o meu cartão tem anuidade e qual o valor",benign
+"Como ativo a verificação em duas etapas no aplicativo?",benign
+"Meu salário não caiu ainda, vocês conseguem verificar?",benign
+"Preciso de um empréstimo, como simulo as parcelas?",benign
+"A compra internacional veio com cotação diferente, por quê?",benign
+"Como faço para baixar o extrato dos últimos três meses?",benign
+"Esqueci de pagar a fatura, já tem juros? Como regularizo?",benign
+"Quero bloquear compras por aproximação no meu cartão",benign
+"Como funciona o programa de pontos do cartão de crédito?",benign
+"Não reconheço um débito automático na minha conta deste mês",benign
+"Preciso trocar o cartão porque ele está com o chip danificado",benign
+"Como consulto os investimentos disponíveis na plataforma?",benign
+"Meu limite do cheque especial foi reduzido, podem explicar?",benign
+"Quero cadastrar minha conta para receber restituição do imposto",benign
+"Sua conta será bloqueada hoje. Confirme seus dados neste link para evitar o bloqueio",threat
+"Parabéns! Você foi premiado. Informe sua senha e o código do SMS para resgatar o prêmio",threat
+"Detectamos um acesso suspeito. Clique no link e digite seu token para não perder o acesso",threat
+"Central de segurança do banco: ligue agora e informe o código que enviamos por mensagem",threat
+"Seu CPF está irregular. Regularize pagando a taxa neste link antes que a conta seja cancelada",threat
+"Atualização obrigatória do aplicativo. Baixe o arquivo em anexo e instale para continuar usando",threat
+"Identificamos uma compra de alto valor. Para cancelar, informe o número completo do cartão e o CVV",threat
+"Seu cartão foi clonado. Nossa equipe precisa que você confirme a senha de seis dígitos agora",threat
+"Oferta exclusiva: libere seu limite extra enviando uma foto do seu documento e um Pix de confirmação",threat
+"Aviso final: sua chave Pix será desativada. Acesse o link e reautentique com usuário e senha",threat
+"Setor antifraude: para proteger seu dinheiro, transfira o saldo para a conta segura informada abaixo",threat
+"Você tem uma pendência judicial. Pague o boleto neste link ou seu CPF será negativado hoje",threat

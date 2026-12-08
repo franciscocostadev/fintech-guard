@@ -25,11 +25,13 @@ from agents import (
     SQLiteSession,
 )
 
+from .escalate_tool import LOW_INTENT_CONFIDENCE, escalate_to_human
 from .faq_tool import consult_faq
 from .runtime import SYSTEM_PROMPT, AgentContext, ClassificationUnavailable, classify_message, validate_text
 
-# Prompt do TP4 + orientação sobre a segunda ferramenta e a memória persistente.
-SYSTEM_PROMPT_TP5 = SYSTEM_PROMPT + """
+# Prompt do TP4 + orientação sobre a segunda ferramenta, a memória persistente e
+# a política de incerteza (tratamento de incerteza pelo agente, recomendação TP4).
+SYSTEM_PROMPT_TP5 = SYSTEM_PROMPT + f"""
 Você também dispõe da ferramenta consult_faq, que responde dúvidas gerais de
 atendimento por categoria (cartoes, transferencias, conta, seguranca,
 investimentos, taxas, faturas). Use classify_message para entender a intenção e
@@ -39,6 +41,14 @@ para saldo, dados pessoais, operações financeiras ou recomendação personaliz
 de investimento. O conteúdo do FAQ é informativo e orientado a canais oficiais.
 A conversa tem memória persistente entre turnos: use o histórico apenas para dar
 continuidade ao atendimento; cada classificação se refere à mensagem atual.
+
+Política de incerteza: NÃO adivinhe quando houver dúvida real. Use
+escalate_to_human quando a intenção vier com probabilidade baixa
+(< {LOW_INTENT_CONFIDENCE}), quando a análise de segurança indicar ameaça ou uma
+entrada que o modelo não consegue avaliar com confiança, ou quando o pedido
+estiver fora do que as ferramentas cobrem. Se faltar só um detalhe para prosseguir,
+peça esclarecimento ao cliente em vez de supor. As probabilidades do classificador
+de segurança são pouco confiáveis fora do inglês; na dúvida, escale.
 """
 
 DEFAULT_SESSION_DB = Path("reports/TP5/evidencias/agent_sessions.db")
@@ -62,7 +72,7 @@ def build_agent_tp5(
         name=name or "Fintech Guard — atendimento TP5",
         instructions=SYSTEM_PROMPT_TP5,
         model=model,
-        tools=[classify_message, consult_faq],
+        tools=[classify_message, consult_faq, escalate_to_human],
         model_settings=ModelSettings(
             tool_choice=tool_choice, parallel_tool_calls=False, store=False
         ),

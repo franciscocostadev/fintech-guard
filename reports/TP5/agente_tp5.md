@@ -18,12 +18,14 @@ O TP5 acrescenta quatro capacidades, sem reescrever o que já funcionava.
 | `fintech_agent/faq_service.py` | API externa **simulada** de FAQ (stdlib, sem dependências). |
 | `fintech_agent/faq_client.py` | Cliente HTTP (`requests`) da API de FAQ, com validação de origem/resposta. |
 | `fintech_agent/faq_tool.py` | `@function_tool consult_faq` com input Pydantic (rubrica 2). |
+| `fintech_agent/escalate_tool.py` | `@function_tool escalate_to_human` + `assess_uncertainty` (tratamento de incerteza). |
 | `fintech_agent/agent_tp5.py` | Builders do agente TP5, `SQLiteSession` e execução persistente (rubricas 1, 3, 4). |
 | `fintech_agent/session_demo.py` | Demo CLI de memória persistente entre execuções. |
 | `fintech_agent/behavior_demo.py` | Demo CLI de `tool_use_behavior` e `tool_choice` vs. padrão. |
 | `agent_tests/test_tp5_session.py` | Testes offline da persistência (SQLiteSession). |
 | `agent_tests/test_tp5_behavior.py` | Testes offline de `tool_use_behavior`/`tool_choice`. |
 | `agent_tests/test_tp5_faq.py` | Testes offline da tool de FAQ (Pydantic + cliente + schema). |
+| `agent_tests/test_tp5_comportamento.py` | Bateria comportamental: contexto, indisponibilidade de tool, prompt injection, incerteza. |
 | `agent_tests/_tp5_support.py` | Provedor falso e fixtures dos testes (não coletado pelo pytest). |
 
 Ambiente: o mesmo do agente no TP4 (`requirements-tp4-agent.txt`,
@@ -112,6 +114,24 @@ nos builders.
 respostas e **mantendo o contexto entre turnos e entre execuções** (mesma
 `conversation_id`). A continuidade vem da `SQLiteSession`, não de histórico
 passado à mão. Cada classificação continua se referindo à mensagem atual.
+
+## 5. Tratamento de incerteza e bateria comportamental (recomendações do TP4)
+
+Em resposta ao feedback do TP4, o agente ganhou uma **política de incerteza**: a
+ferramenta `escalate_to_human` ([escalate_tool.py](../../fintech_agent/escalate_tool.py))
+encaminha o atendimento a um humano quando a intenção vem com baixa confiança
+(< 0,35), quando a segurança sinaliza ameaça ou entrada que o modelo não consegue
+avaliar, ou quando o pedido foge do escopo das ferramentas. O critério objetivo
+está em `assess_uncertainty`, testável sem LLM. A `test_tp5_comportamento.py` cobre
+quatro comportamentos pedidos: manutenção de contexto entre turnos, indisponibilidade
+de ferramenta (degrada sem quebrar), resistência a prompt injection (o texto do
+cliente trafega como **dado** no campo `text`, com o guard `message_changed` e campos
+extras proibidos) e o tratamento de incerteza.
+
+As limitações do classificador que motivaram essa política foram **medidas** e estão
+em [resposta_recomendacoes_tp4.md](resposta_recomendacoes_tp4.md),
+[calibracao_seguranca.md](calibracao_seguranca.md) e
+[validacao_portugues.md](validacao_portugues.md).
 
 ## Execução dos testes offline (sem chave OpenAI)
 

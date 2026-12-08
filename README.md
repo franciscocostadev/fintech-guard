@@ -12,9 +12,7 @@ análise exploratória dos dados, organizada por entrega (TP1 a TP5). Veja
 
 ## TP5 — mapa das entregas por item de rubrica
 
-**Agente** (Integrante A — Victor): finalização do agente de atendimento.
-**Pentest adversarial e resposta ao colega** (Integrante B — Francisco).
-Detalhes do agente em [reports/TP5/agente_tp5.md](reports/TP5/agente_tp5.md); do pentest em [pentest/README.md](pentest/README.md).
+O TP5 tem duas frentes: o agente de atendimento, finalizado pelo Victor (Integrante A), e o pentest adversarial com a resposta ao colega, feito pelo Francisco (Integrante B). O agente está detalhado em [reports/TP5/agente_tp5.md](reports/TP5/agente_tp5.md) e o pentest em [pentest/README.md](pentest/README.md).
 
 | Evidência obrigatória | Onde está no repositório |
 | --- | --- |
@@ -22,7 +20,13 @@ Detalhes do agente em [reports/TP5/agente_tp5.md](reports/TP5/agente_tp5.md); do
 | `@function_tool` adicional com input Pydantic tipado | [faq_tool.py](fintech_agent/faq_tool.py) · [faq_models.py](fintech_agent/faq_models.py) · [faq_client.py](fintech_agent/faq_client.py) · [faq_service.py](fintech_agent/faq_service.py) (API simulada) · [test_tp5_faq.py](agent_tests/test_tp5_faq.py) |
 | `tool_use_behavior` e `tool_choice` vs. padrão | [agent_tp5.py](fintech_agent/agent_tp5.py) (builders) · [behavior_demo.py](fintech_agent/behavior_demo.py) · [test_tp5_behavior.py](agent_tests/test_tp5_behavior.py) |
 | Conversa com memória persistente demonstrável | [session_demo.py](fintech_agent/session_demo.py) (multi-turno, mesma `conversation-id`) · [agente_tp5.md](reports/TP5/agente_tp5.md) |
-| Evidência de testes do agente (offline, sem chave) | `pytest agent_tests/ -v` — **20 passed** ([test_tp5_session](agent_tests/test_tp5_session.py) · [test_tp5_behavior](agent_tests/test_tp5_behavior.py) · [test_tp5_faq](agent_tests/test_tp5_faq.py)) |
+| Tratamento de incerteza (escalar p/ humano / esclarecer) | [escalate_tool.py](fintech_agent/escalate_tool.py) (`escalate_to_human` + `assess_uncertainty`) · política em [agent_tp5.py](fintech_agent/agent_tp5.py) |
+| Bateria comportamental (contexto, tool indisponível, prompt injection, incerteza) | [test_tp5_comportamento.py](agent_tests/test_tp5_comportamento.py) |
+| Calibração do classificador (Brier/ECE) | [calibracao_seguranca.md](reports/TP5/calibracao_seguranca.md) · [evaluation/calibracao_seguranca.py](evaluation/calibracao_seguranca.py) |
+| Validação em português + falsos positivos | [validacao_portugues.md](reports/TP5/validacao_portugues.md) · [evaluation/validacao_portugues.py](evaluation/validacao_portugues.py) |
+| Matriz de rastreabilidade do pentest | [relatorio-final.md](pentest/relatorio-final.md) (seção de matriz) |
+| Resposta às 11 recomendações do TP4 | [resposta_recomendacoes_tp4.md](reports/TP5/resposta_recomendacoes_tp4.md) |
+| Evidência de testes do agente (offline, sem chave) | `pytest agent_tests/ -v` — **79 passed** ([test_tp5_session](agent_tests/test_tp5_session.py) · [test_tp5_behavior](agent_tests/test_tp5_behavior.py) · [test_tp5_faq](agent_tests/test_tp5_faq.py) · [test_tp5_comportamento](agent_tests/test_tp5_comportamento.py)) |
 | Log de ataques de injeção (SQLmap, NoSQL/GraphQL, XSS) | [relatorio-final.md](pentest/relatorio-final.md) (seção de injeção) · [log-adversario-injecao.md](pentest/log-adversario-injecao.md) |
 | Relatório técnico de pentest (seções obrigatórias, ≥3 vulns com CVSS e PoC) | [pentest/relatorio-final.md](pentest/relatorio-final.md) |
 | Ataques avançados (mass assignment, race, WAF evasion, SSRF/XXE) | [relatorio-final.md](pentest/relatorio-final.md) · [log-adversario-avancado.md](pentest/log-adversario-avancado.md) |
