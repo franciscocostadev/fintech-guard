@@ -7,8 +7,27 @@ registro. O endpoint `POST /classify` integra os modelos treinados (BANKING77 +
 classificador de segurança), carregados na inicialização da API.
 
 O repositório reúne a API com os controles OWASP auditados pelo OWASP ZAP e a
-análise exploratória dos dados, organizada por entrega (TP1, TP2, TP3 e TP4). Veja
+análise exploratória dos dados, organizada por entrega (TP1 a TP5). Veja
 [Dados e EDA](#dados-e-eda).
+
+## TP5 — mapa das entregas por item de rubrica
+
+**Agente** (Integrante A — Victor): finalização do agente de atendimento.
+**Pentest adversarial e resposta ao colega** (Integrante B — Francisco).
+Detalhes do agente em [reports/TP5/agente_tp5.md](reports/TP5/agente_tp5.md); do pentest em [pentest/README.md](pentest/README.md).
+
+| Evidência obrigatória | Onde está no repositório |
+| --- | --- |
+| Memória persistente com `SQLiteSession` (contexto entre execuções) | [agent_tp5.py](fintech_agent/agent_tp5.py) (`make_session`/`run_turn_persistent`) · [session_demo.py](fintech_agent/session_demo.py) · [test_tp5_session.py](agent_tests/test_tp5_session.py) |
+| `@function_tool` adicional com input Pydantic tipado | [faq_tool.py](fintech_agent/faq_tool.py) · [faq_models.py](fintech_agent/faq_models.py) · [faq_client.py](fintech_agent/faq_client.py) · [faq_service.py](fintech_agent/faq_service.py) (API simulada) · [test_tp5_faq.py](agent_tests/test_tp5_faq.py) |
+| `tool_use_behavior` e `tool_choice` vs. padrão | [agent_tp5.py](fintech_agent/agent_tp5.py) (builders) · [behavior_demo.py](fintech_agent/behavior_demo.py) · [test_tp5_behavior.py](agent_tests/test_tp5_behavior.py) |
+| Conversa com memória persistente demonstrável | [session_demo.py](fintech_agent/session_demo.py) (multi-turno, mesma `conversation-id`) · [agente_tp5.md](reports/TP5/agente_tp5.md) |
+| Evidência de testes do agente (offline, sem chave) | `pytest agent_tests/ -v` — **20 passed** ([test_tp5_session](agent_tests/test_tp5_session.py) · [test_tp5_behavior](agent_tests/test_tp5_behavior.py) · [test_tp5_faq](agent_tests/test_tp5_faq.py)) |
+| Log de ataques de injeção (SQLmap, NoSQL/GraphQL, XSS) | [relatorio-final.md](pentest/relatorio-final.md) (seção de injeção) · [log-adversario-injecao.md](pentest/log-adversario-injecao.md) |
+| Relatório técnico de pentest (seções obrigatórias, ≥3 vulns com CVSS e PoC) | [pentest/relatorio-final.md](pentest/relatorio-final.md) |
+| Ataques avançados (mass assignment, race, WAF evasion, SSRF/XXE) | [relatorio-final.md](pentest/relatorio-final.md) · [log-adversario-avancado.md](pentest/log-adversario-avancado.md) |
+| Resposta ao relatório recebido (causa raiz + correção por achado) | [pentest/resposta-colega.md](pentest/resposta-colega.md) |
+| Alvo adversário e autorização por escrito | [registro_alvo.md](pentest/registro_alvo.md) |
 
 ## TP4 — mapa das entregas por item de rubrica
 
