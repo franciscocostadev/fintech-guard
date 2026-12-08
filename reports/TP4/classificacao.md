@@ -144,9 +144,10 @@ classificador BANKING77. O [contrato público](contrato_classify.md) proposto us
 do modelo bancário no nível principal. O campo `security` contém separadamente
 `task=security_binary`, `label`, `probability`, `probabilities` e `model_version`
 deste componente. Os scores não são somados nem representam uma confiança conjunta.
-O limite é de 4000 caracteres, sem truncamento silencioso. B ainda deve integrar
-o carregamento dos dois modelos na inicialização, implementar `/classify` com JWT
-e validar o OpenAPI/HTTP. A API atual não foi alterada.
+O limite é de 4000 caracteres, sem truncamento silencioso. O Integrante B concluiu
+a integração em 21/11/2026 ([PR #8](https://github.com/franciscocostadev/fintech-guard/pull/8)):
+carregamento dos dois modelos na inicialização, `POST /classify` com JWT e validação
+do OpenAPI/HTTP, com a suíte de 142 testes aprovada.
 
 O [agente](agente.md) tem Agent, Runner e function_tool que chama HTTP com JWT privado,
 memória e roteiro de três turnos. A intenção bancária orienta o atendimento, enquanto
