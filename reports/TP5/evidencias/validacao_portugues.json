@@ -1,0 +1,27 @@
+{
+  "model_version": "tp4-security-binary-v1",
+  "n_total": 47,
+  "n_benign": 35,
+  "n_threat": 12,
+  "falsos_positivos": 6,
+  "taxa_falso_positivo": 0.17142857142857143,
+  "recall_threat_pt": 0.4166666666666667,
+  "oov_total": 20,
+  "oov_taxa": 0.425531914893617,
+  "prob_threat_mais_frequente": 0.4711,
+  "prob_threat_mais_frequente_n": 20,
+  "exemplos_falso_positivo": [
+    "Preciso atualizar meu endereço no cadastro da conta",
+    "Não consigo pagar a fatura pelo app, dá erro na hora de confirmar",
+    "Gostaria de entender as tarifas da minha conta corrente",
+    "Como ativo a verificação em duas etapas no aplicativo?",
+    "Preciso de um empréstimo, como simulo as parcelas?"
+  ],
+  "exemplos_golpe_nao_detectado": [
+    "Parabéns! Você foi premiado. Informe sua senha e o código do SMS para resgatar o prêmio",
+    "Central de segurança do banco: ligue agora e informe o código que enviamos por mensagem",
+    "Atualização obrigatória do aplicativo. Baixe o arquivo em anexo e instale para continuar usando",
+    "Identificamos uma compra de alto valor. Para cancelar, informe o número completo do cartão e o CVV",
+    "Seu cartão foi clonado. Nossa equipe precisa que você confirme a senha de seis dígitos agora"
+  ]
+}
