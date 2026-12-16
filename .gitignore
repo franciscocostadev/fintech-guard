@@ -28,3 +28,6 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# fonte HTML do PDF de justificativas (não versionar; só o PDF vai pro repo)
+pentest/justificativas-ferramentas-e-ambiente.html
