@@ -19,7 +19,14 @@ import json
 
 from agents import RunContextWrapper, function_tool
 
-LOW_INTENT_CONFIDENCE = 0.35
+# Limiar de "confiança muito baixa" na intenção. Calibrado para o classificador
+# BANKING77 (77 classes), NÃO escolhido de forma arbitrária: predições corretas em
+# domínio (inglês) observadas ficam em ~0,30-0,40 (ex.: lost_or_stolen_card 0,32,
+# card_arrival 0,38), enquanto entrada fora de domínio (português) colapsa para
+# ~0,03, perto do palpite uniforme (1/77 ≈ 0,013). 0,15 separa os dois regimes:
+# deixa passar a predição confiante e escala só o que está perto do aleatório.
+# Ver reports/TP5/evidencias/demonstracoes/ e validacao_portugues.md.
+LOW_INTENT_CONFIDENCE = 0.15
 # Probabilidade default do modelo para entrada fora do vocabulário (vetor TF-IDF
 # nulo); ver reports/TP5/validacao_portugues.md. Score ~nesse valor = não informativo.
 OOV_DEFAULT_THREAT_PROB = 0.4711

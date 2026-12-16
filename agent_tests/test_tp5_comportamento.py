@@ -151,10 +151,14 @@ def test_classify_rejects_text_different_from_current_message():
 # --- 4. Tratamento de incerteza ------------------------------------------------
 
 def test_assess_uncertainty_triggers_on_low_confidence_threat_and_oov():
-    # intenção de baixa confiança
-    r1 = assess_uncertainty({"intent": "x", "probability": 0.2,
+    # intenção de confiança muito baixa (perto do palpite aleatório)
+    r1 = assess_uncertainty({"intent": "x", "probability": 0.05,
                              "security": {"label": "benign", "probabilities": {"benign": 0.9, "threat": 0.1}}})
     assert r1["uncertain"] and "intencao_baixa_confianca" in r1["reasons"][0]
+    # intenção confiante para 77 classes (~0,3) NÃO deve disparar incerteza sozinha
+    r_ok = assess_uncertainty({"intent": "x", "probability": 0.32,
+                               "security": {"label": "benign", "probabilities": {"benign": 0.9, "threat": 0.1}}})
+    assert not r_ok["uncertain"]
     # segurança sinaliza ameaça
     r2 = assess_uncertainty({"intent": "x", "probability": 0.9,
                              "security": {"label": "threat", "probabilities": {"benign": 0.4, "threat": 0.6}}})

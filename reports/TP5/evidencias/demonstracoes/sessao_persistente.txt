@@ -1,0 +1,35 @@
+# Demonstração — memória persistente entre execuções (TP5)
+# Modelo: gpt-4o-mini | gerado em 2026-12-16T23:03:20Z
+# Cada turno é um processo separado; o 3º comando só LÊ o histórico (sem chave/rede).
+
+== TURNO 1 (processo 1) ==
+[demo-tp5-1797462200] usuário: Perdi meu cartão, como bloqueio pelo canal oficial?
+[demo-tp5-1797462200] agente : Você pode bloquear seu cartão perdido através do app oficial, acessando Cartões > Bloquear. Alternativamente, você também pode ligar para a central 24 horas, cujo número está impresso no verso do cartão.
+
+Se precisar de mais alguma informação, estou à disposição!
+  intenção(ões) classificada(s): country_support
+  FAQ consultado(s): cartoes
+  itens agora guardados na sessão: 6 (persistem após fechar o programa)
+
+== TURNO 2 (processo 2, programa reaberto — deve lembrar do cartão) ==
+[demo-tp5-1797462200] usuário: E quando chega a segunda via?
+[demo-tp5-1797462200] agente : Você pode solicitar a segunda via do cartão pelo app, acessando Cartões > Segunda via. O prazo de entrega será informado durante a solicitação. 
+
+Se precisar de mais ajuda, estou aqui!
+  FAQ consultado(s): cartoes
+  itens agora guardados na sessão: 10 (persistem após fechar o programa)
+
+== HISTÓRICO PERSISTIDO (processo 3, só leitura) ==
+conversation_id=demo-tp5-1797462200 | db=reports/TP5/evidencias/agent_sessions.db | itens guardados: 10
+   1. [user] Perdi meu cartão, como bloqueio pelo canal oficial?
+   2. [function_call] {"arguments": "{\"text\":\"Perdi meu cartão, como bloqueio pelo canal oficial?\"}", "call_id": "call_ghjn77FGkFqil3oVEAZzTbUc", "name": "classify_message", "type": "function_call", "id": "fc_032b6f9a9
+   3. [function_call_output] {"call_id": "call_ghjn77FGkFqil3oVEAZzTbUc", "output": "{\"status\": \"ok\", \"classification\": {\"task\": \"banking_intent_with_security\", \"intent\": \"country_support\", \"probability\": 0.031491
+   4. [function_call] {"arguments": "{\"query\":{\"category\":\"cartoes\",\"topic\":\"bloqueio\"}}", "call_id": "call_R0558BOmKzoVtDxdfV9mfxc5", "name": "consult_faq", "type": "function_call", "id": "fc_032b6f9a95389e06016
+   5. [function_call_output] {"call_id": "call_R0558BOmKzoVtDxdfV9mfxc5", "output": "{\"tool\": \"consult_faq\", \"status\": \"ok\", \"faq\": {\"category\": \"cartoes\", \"items\": [{\"question\": \"Como bloqueio um cartão perdid
+   6. [assistant] Você pode bloquear seu cartão perdido através do app oficial, acessando Cartões > Bloquear. Alternativamente, você também pode ligar para a central 24 horas, cujo número está impresso no verso do cart
+   7. [user] E quando chega a segunda via?
+   8. [function_call] {"arguments": "{\"query\":{\"category\":\"cartoes\",\"topic\":\"segunda via\"}}", "call_id": "call_Ou6YYx5bnhPp1pLQD6eRkWBA", "name": "consult_faq", "type": "function_call", "id": "fc_032b6f9a95389e06
+   9. [function_call_output] {"call_id": "call_Ou6YYx5bnhPp1pLQD6eRkWBA", "output": "{\"tool\": \"consult_faq\", \"status\": \"ok\", \"faq\": {\"category\": \"cartoes\", \"items\": [{\"question\": \"Como solicito a segunda via do
+  10. [assistant] Você pode solicitar a segunda via do cartão pelo app, acessando Cartões > Segunda via. O prazo de entrega será informado durante a solicitação. 
+
+Se precisar de mais ajuda, estou aqui!

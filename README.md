@@ -26,6 +26,8 @@ O TP5 tem duas frentes: o agente de atendimento, finalizado pelo Victor (Integra
 | Validação em português + falsos positivos | [validacao_portugues.md](reports/TP5/validacao_portugues.md) · [evaluation/validacao_portugues.py](evaluation/validacao_portugues.py) |
 | Matriz de rastreabilidade do pentest | [relatorio-final.md](pentest/relatorio-final.md) (seção de matriz) |
 | Resposta às 11 recomendações do TP4 | [resposta_recomendacoes_tp4.md](reports/TP5/resposta_recomendacoes_tp4.md) |
+| Demonstrações integradas de execução (LLM real) | [reports/TP5/evidencias/demonstracoes/](reports/TP5/evidencias/demonstracoes/README.md) — memória persistente, FAQ no ciclo, contexto, `tool_use_behavior`/`tool_choice` |
+| Justificativas de ferramentas (Burp) e ambiente (pentest local) | [justificativas-ferramentas-e-ambiente.pdf](pentest/justificativas-ferramentas-e-ambiente.pdf) |
 | Evidência de testes do agente (offline, sem chave) | `pytest agent_tests/ -v` — **79 passed** ([test_tp5_session](agent_tests/test_tp5_session.py) · [test_tp5_behavior](agent_tests/test_tp5_behavior.py) · [test_tp5_faq](agent_tests/test_tp5_faq.py) · [test_tp5_comportamento](agent_tests/test_tp5_comportamento.py)) |
 | Log de ataques de injeção (SQLmap, NoSQL/GraphQL, XSS) | [relatorio-final.md](pentest/relatorio-final.md) (seção de injeção) · [log-adversario-injecao.md](pentest/log-adversario-injecao.md) |
 | Relatório técnico de pentest (seções obrigatórias, ≥3 vulns com CVSS e PoC) | [pentest/relatorio-final.md](pentest/relatorio-final.md) |

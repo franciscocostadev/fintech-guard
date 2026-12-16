@@ -143,12 +143,23 @@ Cobrem SDK real + `Model` falso + transporte HTTP simulado: persistência da
 sessão, comportamento de ferramentas e a tool de FAQ. **Não** substituem a
 conversa real com um LLM; são a evidência determinística dos mecanismos.
 
+## Demonstrações integradas de execução (registros reais)
+
+Os **registros de execução real** (OpenAI `gpt-4o-mini` + API viva), que acompanham os
+testes offline, estão em
+[`reports/TP5/evidencias/demonstracoes/`](evidencias/demonstracoes/README.md): memória
+persistente entre execuções (12 itens retomados ao reabrir), `consult_faq` chamada no
+ciclo com resposta real, classificação com manutenção de contexto, e a comparação de
+`tool_use_behavior`/`tool_choice`. O README de lá mapeia cada arquivo ao item de rubrica.
+
 ## Como gerar a evidência real (com LLM)
 
-Igual ao TP4: configurar `OPENAI_API_KEY`, `OPENAI_MODEL` e `FINTECH_API_TOKEN`
-(JWT de conta sintética), subir a API `/classify` e a API de FAQ simulada, e
-rodar `session_demo`/`behavior_demo`. As chaves ficam só na configuração local,
-fora do repositório e dos relatórios.
+Reprodução automática: colar a chave num arquivo local gitignored (`.secrets.agent.env`
+com `OPENAI_API_KEY`/`OPENAI_MODEL`) e rodar
+[`scripts/capturar_demonstracoes_tp5.sh`](../../scripts/capturar_demonstracoes_tp5.sh) —
+ele sobe a API `/classify` e a de FAQ, emite o JWT da conta sintética, roda
+`session_demo`/`behavior_demo` e salva as transcrições em `evidencias/demonstracoes/`.
+As chaves ficam só na configuração local, fora do repositório e dos relatórios.
 
 ## Limitações (herdadas e próprias)
 
