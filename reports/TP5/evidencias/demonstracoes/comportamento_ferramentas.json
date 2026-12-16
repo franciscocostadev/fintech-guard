@@ -1,0 +1,36 @@
+{
+  "execution": "real_openai_and_http_api",
+  "created_at_utc": "2026-12-16T23:03:54.358210+00:00",
+  "model": "gpt-4o-mini",
+  "message": "Perdi meu cartão, preciso bloquear pelo canal oficial.",
+  "scenarios": {
+    "A_padrao_run_llm_again": {
+      "model_calls": 2,
+      "tools_used": [
+        "classify_message"
+      ],
+      "final_output": "A análise identificou a intenção como \"apoio ao país\", o que pode não refletir exatamente sua necessidade de bloquear um cartão. Além disso, a segurança foi considerada benigna.\n\nPara bloquear seu cartão, você deve entrar em contato com o canal oficial de atendimento. Geralmente, você pode fazer isso pelo aplicativo do banco, pelo site oficial ou ligando para a central de atendimento. Se precisar de mais orientação sobre como proceder, estou à disposição para ajudar!"
+    },
+    "A_stop_on_first_tool": {
+      "model_calls": 1,
+      "tools_used": [
+        "classify_message"
+      ],
+      "final_output": "{\"status\": \"ok\", \"classification\": {\"task\": \"banking_intent_with_security\", \"intent\": \"country_support\", \"probability\": 0.031491912593152455, \"model_version\": \"tp4-banking77-v1\", \"security\": {\"label\": \"benign\", \"model_version\": \"tp4-security-binary-v1\", \"probabilities\": {\"benign\": 0.5288997432494156, \"threat\": 0.4711002567505845}, \"probability\": 0.5288997432494156, \"task\": \"security_binary\"}}}"
+    },
+    "B_tool_choice_auto": {
+      "model_calls": 2,
+      "tools_used": [
+        "classify_message"
+      ],
+      "final_output": "A intenção identificada está relacionada a suporte, mas a confiança é muito baixa. A análise de segurança indica que a mensagem é benigna, embora a probabilidade de uma ameaça não seja desprezível.\n\nRecomendo que você se encaminhe a um canal oficial para bloquear seu cartão. Você pode entrar em contato com a central de atendimento do seu banco ou acessar o aplicativo. Se precisar de mais orientações, fico à disposição!"
+    },
+    "B_tool_choice_forced_faq": {
+      "model_calls": 2,
+      "tools_used": [
+        "consult_faq"
+      ],
+      "final_output": "Para bloquear seu cartão perdido, você pode:\n\n1. Usar o app oficial: vá em **Cartões > Bloquear**.\n2. Ligar para a central 24 horas, cujo número está impresso no verso do cartão.\n\nSe precisar de mais ajuda, estou à disposição!"
+    }
+  }
+}

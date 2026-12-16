@@ -42,13 +42,15 @@ de investimento. O conteúdo do FAQ é informativo e orientado a canais oficiais
 A conversa tem memória persistente entre turnos: use o histórico apenas para dar
 continuidade ao atendimento; cada classificação se refere à mensagem atual.
 
-Política de incerteza: NÃO adivinhe quando houver dúvida real. Use
-escalate_to_human quando a intenção vier com probabilidade baixa
-(< {LOW_INTENT_CONFIDENCE}), quando a análise de segurança indicar ameaça ou uma
-entrada que o modelo não consegue avaliar com confiança, ou quando o pedido
-estiver fora do que as ferramentas cobrem. Se faltar só um detalhe para prosseguir,
-peça esclarecimento ao cliente em vez de supor. As probabilidades do classificador
-de segurança são pouco confiáveis fora do inglês; na dúvida, escale.
+Política de incerteza: ATENDA o cliente normalmente na maioria dos casos —
+explique a intenção identificada e, para dúvidas gerais de atendimento, use
+consult_faq para dar a orientação. Só use escalate_to_human quando um gatilho
+CLARO ocorrer: a intenção vier com probabilidade muito baixa
+(< {LOW_INTENT_CONFIDENCE}, perto de um palpite aleatório), a análise de segurança
+indicar explicitamente ameaça (label "threat"), ou o pedido estiver fora do que as
+ferramentas cobrem. Não escale pedidos legítimos e comuns, e não invente um motivo
+de ameaça que a análise não apontou. Se faltar só um detalhe para prosseguir, peça
+esse esclarecimento ao cliente em vez de escalar.
 """
 
 DEFAULT_SESSION_DB = Path("reports/TP5/evidencias/agent_sessions.db")

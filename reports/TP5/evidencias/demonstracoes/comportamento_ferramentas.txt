@@ -1,0 +1,15 @@
+
+Mensagem: Perdi meu cartão, preciso bloquear pelo canal oficial.
+Modelo: gpt-4o-mini
+
+cenário                       chamadas ao modelo ferramentas            saída final (resumo)
+----------------------------------------------------------------------------------------------------
+A_padrao_run_llm_again                         2 classify_message       A análise identificou a intenção como "a…
+A_stop_on_first_tool                           1 classify_message       {"status": "ok", "classification": {"tas…
+B_tool_choice_auto                             2 classify_message       A intenção identificada está relacionada…
+B_tool_choice_forced_faq                       2 consult_faq            Para bloquear seu cartão perdido, você p…
+
+Leitura esperada: stop_on_first_tool faz 1 chamada ao modelo e devolve o JSON da ferramenta;
+o padrão faz ~2 e devolve texto. Forçar tool_choice=consult_faq muda a ferramenta usada vs. auto.
+
+Evidência JSON gravada em reports/TP5/evidencias/demonstracoes/comportamento_ferramentas.json

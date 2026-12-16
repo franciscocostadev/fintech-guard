@@ -1,0 +1,31 @@
+# Demonstração — classificação confiante e resposta (conversa em inglês)
+# Modelo: gpt-4o-mini | gerado em 2026-12-16T23:03:32Z
+# BANKING77 é treinado em inglês; aqui a confiança é maior e o agente responde.
+
+== TURNO 1 ==
+[demo-tp5-en-1797462212] usuário: My card was lost. How do I block it through the official channel?
+[demo-tp5-en-1797462212] agente : To block your lost card, you can use the official app by navigating to **Cartões > Bloquear**. Alternatively, you can call the 24-hour service center using the number printed on the back of your card.
+  intenção(ões) classificada(s): lost_or_stolen_card
+  FAQ consultado(s): cartoes
+  itens agora guardados na sessão: 6 (persistem após fechar o programa)
+
+== TURNO 2 (mesmo id — deve manter o contexto do cartão) ==
+[demo-tp5-en-1797462212] usuário: And when will the replacement card arrive?
+[demo-tp5-en-1797462212] agente : I'm forwarding your request to a human representative for secure assistance. They will be able to provide you with the details about the arrival of your replacement card.
+  intenção(ões) classificada(s): card_arrival
+  itens agora guardados na sessão: 12 (persistem após fechar o programa)
+
+== HISTÓRICO PERSISTIDO (só leitura) ==
+conversation_id=demo-tp5-en-1797462212 | db=reports/TP5/evidencias/agent_sessions.db | itens guardados: 12
+   1. [user] My card was lost. How do I block it through the official channel?
+   2. [function_call] {"arguments": "{\"text\":\"My card was lost. How do I block it through the official channel?\"}", "call_id": "call_FjixEcUjyUhMrpe8Ae5uPWBI", "name": "classify_message", "type": "function_call", "id":
+   3. [function_call_output] {"call_id": "call_FjixEcUjyUhMrpe8Ae5uPWBI", "output": "{\"status\": \"ok\", \"classification\": {\"task\": \"banking_intent_with_security\", \"intent\": \"lost_or_stolen_card\", \"probability\": 0.32
+   4. [function_call] {"arguments": "{\"query\":{\"category\":\"cartoes\",\"topic\":\"bloqueio\"}}", "call_id": "call_bOOjoyTB8LO3a1SOn1AJ9zvj", "name": "consult_faq", "type": "function_call", "id": "fc_08c028ac000cb5e0016
+   5. [function_call_output] {"call_id": "call_bOOjoyTB8LO3a1SOn1AJ9zvj", "output": "{\"tool\": \"consult_faq\", \"status\": \"ok\", \"faq\": {\"category\": \"cartoes\", \"items\": [{\"question\": \"Como bloqueio um cartão perdid
+   6. [assistant] To block your lost card, you can use the official app by navigating to **Cartões > Bloquear**. Alternatively, you can call the 24-hour service center using the number printed on the back of your card.
+   7. [user] And when will the replacement card arrive?
+   8. [function_call] {"arguments": "{\"text\":\"And when will the replacement card arrive?\"}", "call_id": "call_dnzX5f6Oi0djzpOjGpvy4RlA", "name": "classify_message", "type": "function_call", "id": "fc_08c028ac000cb5e001
+   9. [function_call_output] {"call_id": "call_dnzX5f6Oi0djzpOjGpvy4RlA", "output": "{\"status\": \"ok\", \"classification\": {\"task\": \"banking_intent_with_security\", \"intent\": \"card_arrival\", \"probability\": 0.382503001
+  10. [function_call] {"arguments": "{\"reason\":\"high uncertainty in intent classification and threat detected\",\"summary\":\"Customer inquires about the arrival timing of a replacement card.\"}", "call_id": "call_thpya
+  11. [function_call_output] {"call_id": "call_thpyaBumblZNNEV6XupdgWHO", "output": "{\"customer_message\": \"Para garantir um atendimento seguro, vou encaminhar você a um atendente humano. Se preferir, pode me dar mais detalhes 
+  12. [assistant] I'm forwarding your request to a human representative for secure assistance. They will be able to provide you with the details about the arrival of your replacement card.
