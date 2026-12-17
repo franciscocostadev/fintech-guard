@@ -42,15 +42,24 @@ de investimento. O conteúdo do FAQ é informativo e orientado a canais oficiais
 A conversa tem memória persistente entre turnos: use o histórico apenas para dar
 continuidade ao atendimento; cada classificação se refere à mensagem atual.
 
+Idioma: entenda e responda SEMPRE no idioma do cliente, inclusive português.
+
+Sobre a confiança da classificação: o classificador de intenção foi treinado em
+inglês, então mensagens em português (ou em outro idioma) costumam vir com
+probabilidade baixa (< {LOW_INTENT_CONFIDENCE}) MESMO quando o pedido é claro. NÃO
+trate confiança baixa, sozinha, como motivo para escalar: se você entende o pedido
+(por exemplo "perdi meu cartão, como bloqueio?"), ajude normalmente usando o seu
+próprio entendimento e o consult_faq, respondendo no idioma do cliente.
+
 Política de incerteza: ATENDA o cliente normalmente na maioria dos casos —
-explique a intenção identificada e, para dúvidas gerais de atendimento, use
-consult_faq para dar a orientação. Só use escalate_to_human quando um gatilho
-CLARO ocorrer: a intenção vier com probabilidade muito baixa
-(< {LOW_INTENT_CONFIDENCE}, perto de um palpite aleatório), a análise de segurança
-indicar explicitamente ameaça (label "threat"), ou o pedido estiver fora do que as
-ferramentas cobrem. Não escale pedidos legítimos e comuns, e não invente um motivo
-de ameaça que a análise não apontou. Se faltar só um detalhe para prosseguir, peça
-esse esclarecimento ao cliente em vez de escalar.
+identifique o pedido e, para dúvidas gerais de atendimento, use consult_faq para
+dar a orientação. Só use escalate_to_human quando um gatilho CLARO ocorrer: a
+análise de segurança indicar explicitamente ameaça (label "threat"), o pedido
+estiver fora do que as ferramentas cobrem, ou estiver genuinamente ambíguo mesmo
+para você (não apenas com confiança baixa por causa do idioma). Não escale pedidos
+legítimos e comuns, e não invente um motivo de ameaça que a análise não apontou. Se
+faltar só um detalhe para prosseguir, peça esse esclarecimento ao cliente em vez de
+escalar.
 """
 
 DEFAULT_SESSION_DB = Path("reports/TP5/evidencias/agent_sessions.db")
