@@ -430,7 +430,7 @@ PAGE = r"""<!doctype html>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </button>
   </form>
-  <div class="hint">O classificador foi treinado em inglês (BANKING77). Para melhor precisão, escreva em <b>inglês</b> e em frases completas.</div>
+  <div class="hint">O agente entende <b>português</b> e inglês. Fale como um cliente, em frases completas.</div>
 </div>
 
 <div class="overlay" id="login">
@@ -456,9 +456,9 @@ PAGE = r"""<!doctype html>
 <script>
 (function(){
   var SUGGESTIONS = [
-    "I lost my card, how do I block it?",
-    "How do I increase my Pix transfer limit?",
-    "I got an SMS asking for my password, is it a scam?"
+    "Perdi meu cartão, como faço para bloquear?",
+    "Como aumento o limite do meu Pix?",
+    "Recebi um SMS pedindo minha senha, é golpe?"
   ];
 
   var token=""; try{ token=sessionStorage.getItem("fg_token")||""; }catch(e){}
