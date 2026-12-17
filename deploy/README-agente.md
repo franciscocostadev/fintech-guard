@@ -106,6 +106,46 @@ export FINTECH_API_TOKEN=$(curl -s -X POST http://127.0.0.1:8000/auth/token \
 .venv/agent/bin/python -m fintech_agent.behavior_demo
 ```
 
+## 4. Tela de chat web do agente (para a demonstração em vídeo)
+
+O agente ganha uma página de chat em `https://fintech-guard.online/agent/`, com o mesmo
+visual do console. Ela usa o login da API (JWT) e mostra, abaixo de cada resposta, a
+intenção, a confiança, o rótulo de segurança, o FAQ consultado e o escalonamento.
+
+**a) Serviço do chat (porta 8098, venv do agente):**
+```bash
+cd /home/fintech-guard/fintech-api
+sed -i 's/<USUARIO-DO-SITE>/fintech-guard/g' deploy/fintech-agent-chat.service
+sudo cp deploy/fintech-agent-chat.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now fintech-agent-chat
+systemctl status fintech-agent-chat --no-pager
+curl -s http://127.0.0.1:8098/health          # {"status":"ok"}
+```
+
+**b) Expor em `/agent/` pelo Nginx (CloudPanel → site → aba Vhost).** Dentro do
+`server { ... }`, **antes** do `location / { ... }` existente, adicione:
+```nginx
+location /agent/ {
+    proxy_pass http://127.0.0.1:8098/;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;   # chamadas ao modelo podem levar alguns segundos
+}
+```
+Salve pelo CloudPanel (ele valida e recarrega o Nginx). Se editar na mão, teste antes:
+`sudo nginx -t && sudo systemctl reload nginx`.
+
+**c) Pronto:** abra `https://fintech-guard.online/agent/`, faça login com `analista` e
+a senha do seed, e converse. É essa URL que entra no vídeo.
+
+> A chave OpenAI vem do `.env.agent` (via systemd); o cliente nunca a recebe. O endpoint
+> `/agent/chat` valida o JWT com o `SECRET_KEY` da API **antes** de chamar o modelo —
+> um anônimo não consegue gastar a chave. O serviço escuta só em `127.0.0.1`.
+
 ---
 
 ## Segurança — leia antes
@@ -122,6 +162,7 @@ export FINTECH_API_TOKEN=$(curl -s -X POST http://127.0.0.1:8000/auth/token \
 ## Logs
 
 ```bash
-journalctl -u fintech-guard -f    # API
-journalctl -u fintech-faq -f      # FAQ service
+journalctl -u fintech-guard -f       # API
+journalctl -u fintech-faq -f         # FAQ service
+journalctl -u fintech-agent-chat -f  # chat web do agente
 ```

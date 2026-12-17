@@ -1,0 +1,33 @@
+# systemd unit para a TELA DE CHAT do agente TP5 (fintech_agent.chat_server).
+# Embrulha o agente num endpoint HTTP para a demonstração web. Escuta só em
+# 127.0.0.1:8098 — o acesso público é pelo reverse proxy do Nginx (location /agent/).
+#
+# Troque <USUARIO-DO-SITE> por fintech-guard antes de copiar.
+# Usa o venv DO AGENTE (.venv/agent) e carrega a chave OpenAI do .env.agent.
+#
+# Instale:
+#   sudo cp deploy/fintech-agent-chat.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now fintech-agent-chat
+#   systemctl status fintech-agent-chat
+#   curl -s http://127.0.0.1:8098/health
+
+[Unit]
+Description=Fintech Guard — Chat web do agente TP5
+After=network.target fintech-guard.service fintech-faq.service
+
+[Service]
+Type=simple
+User=<USUARIO-DO-SITE>
+WorkingDirectory=/home/<USUARIO-DO-SITE>/fintech-api
+# Carrega OPENAI_API_KEY, OPENAI_MODEL e FINTECH_API_BASE_URL.
+# O SECRET_KEY para validar o JWT é lido do .env da API (mesma WorkingDirectory).
+EnvironmentFile=/home/<USUARIO-DO-SITE>/fintech-api/.env.agent
+ExecStart=/home/<USUARIO-DO-SITE>/fintech-api/.venv/agent/bin/python -m fintech_agent.chat_server --host 127.0.0.1 --port 8098
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
