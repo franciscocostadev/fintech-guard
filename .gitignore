@@ -9,7 +9,10 @@ env/
 # Ambiente / segredos
 .env
 *.env
+.env.agent
+.secrets.agent.env
 !.env.example
+!deploy/.env.agent.example
 
 # Banco local
 *.db

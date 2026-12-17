@@ -1,0 +1,31 @@
+# systemd unit para o FAQ service do agente TP5 (fonte da ferramenta consult_faq).
+# NÃO faz parte da API do Fintech Guard: é um serviço HTTP separado, em 127.0.0.1:8099,
+# que o agente consulta localmente. Não expõe segredo nem precisa de chave.
+#
+# Troque <USUARIO-DO-SITE> pelo usuário do site (o mesmo da fintech-guard.service).
+# O código fica na MESMA pasta privada /home/<USUARIO-DO-SITE>/fintech-api.
+# Usa o venv DO AGENTE (.venv/agent), que tem o openai-agents SDK + uvicorn.
+#
+# Instale:
+#   sudo cp deploy/fintech-faq.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now fintech-faq
+#   systemctl status fintech-faq
+#   curl -s http://127.0.0.1:8099/faq/categories
+
+[Unit]
+Description=Fintech Guard — FAQ service do agente TP5 (consult_faq)
+After=network.target
+
+[Service]
+Type=simple
+User=<USUARIO-DO-SITE>
+WorkingDirectory=/home/<USUARIO-DO-SITE>/fintech-api
+ExecStart=/home/<USUARIO-DO-SITE>/fintech-api/.venv/agent/bin/python -m fintech_agent.faq_service --host 127.0.0.1 --port 8099
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
